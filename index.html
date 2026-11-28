@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área de Membros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117;
+    --bg2:#161b22;
+    --card:#1b222c;
+    --card-hover:#222b37;
+    --line:#2a3441;
+    --text:#f2f5f8;
+    --muted:#9aa6b4;
+    --green:#25d366;
+    --green-dark:#128c7e;
+    --pink:#ff3d7f;
+    --pink-dark:#c2185b;
+    --gold:#ffc83d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:
+      radial-gradient(900px 500px at 50% -150px, rgba(37,211,102,.18), transparent 70%),
+      var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.5;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:40px 16px 56px}
+
+  /* Cabeçalho */
+  .hero{text-align:center;margin-bottom:32px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(37,211,102,.12);color:var(--green);
+    border:1px solid rgba(37,211,102,.35);
+    padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;
+    margin-bottom:18px;
+  }
+  .check{
+    width:76px;height:76px;margin:0 auto 18px;border-radius:50%;
+    background:linear-gradient(135deg,var(--green),var(--green-dark));
+    display:grid;place-items:center;
+    box-shadow:0 10px 40px rgba(37,211,102,.35);
+    animation:pop .6s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .check svg{width:40px;height:40px}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  h1{font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1.2;margin-bottom:10px}
+  h1 span{color:var(--green)}
+  .hero p{color:var(--muted);font-size:15px;max-width:440px;margin:0 auto}
+
+  /* Seções */
+  .section-title{
+    font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin:28px 4px 12px;display:flex;align-items:center;gap:10px;
+  }
+  .section-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* Cartões de link */
+  .link{
+    display:flex;align-items:center;gap:14px;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:16px;margin-bottom:12px;
+    color:inherit;text-decoration:none;cursor:pointer;width:100%;
+    font:inherit;text-align:left;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .link:hover{background:var(--card-hover);transform:translateY(-2px);border-color:#3a4656}
+  .link:active{transform:translateY(0)}
+  .ico{
+    flex:0 0 48px;height:48px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--green),var(--green-dark));
+  }
+  .ico svg{width:26px;height:26px;fill:#fff}
+  .info{flex:1;min-width:0}
+  .info strong{display:block;font-size:16px;font-weight:600}
+  .info small{display:block;color:var(--muted);font-size:13px}
+  .tag{
+    font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;
+    margin-left:6px;vertical-align:middle;white-space:nowrap;display:inline-block;
+  }
+  .tag.main{background:rgba(37,211,102,.15);color:var(--green)}
+  .tag.best{background:rgba(255,200,61,.15);color:var(--gold)}
+  .arrow{flex:0 0 auto;color:var(--muted);font-size:22px;transition:transform .15s}
+  .link:hover .arrow{transform:translateX(3px);color:var(--text)}
+
+  .link.featured{
+    border-color:rgba(37,211,102,.5);
+    background:linear-gradient(135deg,rgba(37,211,102,.12),var(--card) 60%);
+  }
+
+  .link.adult .ico{background:linear-gradient(135deg,var(--pink),var(--pink-dark))}
+  .link.adult{border-color:rgba(255,61,127,.35)}
+  .link.adult:hover{border-color:rgba(255,61,127,.6)}
+
+  /* Dicas */
+  .tips{
+    background:var(--bg2);border:1px solid var(--line);border-radius:16px;
+    padding:18px;margin-top:28px;
+  }
+  .tips h3{font-size:15px;margin-bottom:10px}
+  .tips ol{padding-left:20px;color:var(--muted);font-size:14px}
+  .tips li{margin-bottom:6px}
+  .tips li b{color:var(--text);font-weight:600}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px}
+
+  /* Pop-up de idade */
+  .overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.72);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;padding:16px;z-index:50;
+  }
+  .overlay.open{display:flex;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{
+    background:var(--bg2);border:1px solid var(--line);border-radius:20px;
+    max-width:400px;width:100%;padding:28px 22px 22px;text-align:center;
+    animation:pop .35s cubic-bezier(.2,1.3,.4,1) both;
+  }
+  .modal .age{
+    width:72px;height:72px;margin:0 auto 16px;border-radius:50%;
+    border:3px solid var(--pink);color:var(--pink);
+    display:grid;place-items:center;font-size:24px;font-weight:800;
+  }
+  .modal h2{font-size:21px;margin-bottom:8px}
+  .modal p{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .btns{display:flex;flex-direction:column;gap:10px}
+  .btn{
+    border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;font-size:15px;
+    cursor:pointer;transition:filter .15s, transform .1s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.yes{background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff}
+  .btn.yes:hover{filter:brightness(1.1)}
+  .btn.no{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.no:hover{background:var(--card)}
+  .denied{display:none}
+  .denied .age{border-color:var(--muted);color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <div class="badge">🎉 Compra confirmada</div>
+    <h1>Obrigado pela compra!<br><span>Seja muito bem-vindo(a)</span></h1>
+    <p>Seu acesso já está liberado. Entre nos canais abaixo para receber todas as figurinhas com áudio direto no seu WhatsApp.</p>
+  </header>
+
+  <div class="section-title">Canais oficiais</div>
+
+  <a class="link featured" href="https://whatsapp.com/channel/0029VbEinUgKwqSWnWQqaB0k" target="_blank" rel="noopener">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.7-1.2 2.2 2.2 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></div>
+    <div class="info">
+      <strong>Canal Principal <span class="tag main">COMECE AQUI</span></strong>
+      <small>O canal oficial com as novidades</small>
+    </div>
+    <span class="arrow">›</span>
+  </a>
+
+  <a class="link" href="https://whatsapp.com/channel/0029VbE0ZAv23n3dyNsfrD30" target="_blank" rel="noopener">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.7-1.2 2.2 2.2 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></div>
+    <div class="info">
+      <strong>Canal 2</strong>
+      <small>Mais figurinhas com áudio</small>
+    </div>
+    <span class="arrow">›</span>
+  </a>
+
+  <a class="link" href="https://whatsapp.com/channel/0029VbEAi6sF6smuvkr60j2U" target="_blank" rel="noopener">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.7-1.2 2.2 2.2 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></div>
+    <div class="info">
+      <strong>Canal 3 <span class="tag best">⭐ MELHORES</span></strong>
+      <small>Só as figurinhas mais engraçadas</small>
+    </div>
+    <span class="arrow">›</span>
+  </a>
+
+  <div class="section-title">Conteúdo exclusivo</div>
+
+  <button type="button" class="link adult" id="adultBtn">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div>
+    <div class="info">
+      <strong>Figurinhas +18 <span class="tag" style="background:rgba(255,61,127,.15);color:var(--pink)">🔞</span></strong>
+      <small>Somente para maiores de idade</small>
+    </div>
+    <span class="arrow">›</span>
+  </button>
+
+  <section class="tips">
+    <h3>📲 Como usar</h3>
+    <ol>
+      <li>Toque no canal e depois em <b>Seguir</b>.</li>
+      <li>Abra a figurinha que gostar e toque em <b>Adicionar aos favoritos</b>.</li>
+      <li>Pronto! É só mandar nas suas conversas e grupos. 😄</li>
+    </ol>
+  </section>
+
+  <footer>Salve esta página para acessar seus links sempre que quiser.</footer>
+</main>
+
+<!-- Pop-up de confirmação de idade -->
+<div class="overlay" id="ageModal" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+  <div class="modal">
+    <div class="ask">
+      <div class="age">18+</div>
+      <h2 id="ageTitle">Você é maior de idade?</h2>
+      <p>Este conteúdo é exclusivo para maiores de 18 anos. Confirme sua idade para continuar.</p>
+      <div class="btns">
+        <button class="btn yes" id="ageYes">Sim, tenho 18 anos ou mais</button>
+        <button class="btn no" id="ageNo">Não, sou menor de idade</button>
+      </div>
+    </div>
+    <div class="denied">
+      <div class="age">🚫</div>
+      <h2>Acesso não permitido</h2>
+      <p>Este conteúdo é apenas para maiores de 18 anos. Aproveite os outros canais de figurinhas!</p>
+      <div class="btns">
+        <button class="btn no" id="ageClose">Voltar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ADULT_URL = 'https://www.xoxostickers.com/pt/';
+  const modal = document.getElementById('ageModal');
+  const ask = modal.querySelector('.ask');
+  const denied = modal.querySelector('.denied');
+
+  function openModal(){
+    ask.style.display = 'block';
+    denied.style.display = 'none';
+    modal.classList.add('open');
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+
+  document.getElementById('adultBtn').addEventListener('click', openModal);
+  document.getElementById('ageYes').addEventListener('click', () => {
+    closeModal();
+    window.open(ADULT_URL, '_blank', 'noopener');
+  });
+  document.getElementById('ageNo').addEventListener('click', () => {
+    ask.style.display = 'none';
+    denied.style.display = 'block';
+  });
+  document.getElementById('ageClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
